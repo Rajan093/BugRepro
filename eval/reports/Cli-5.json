@@ -1,0 +1,5 @@
+{
+  "title" : "NullPointerException in Util.stripLeadingHyphens when passed a null argument",
+  "body" : "If you try to do a hasOption(null), you get a NPE:\n\njava.lang.NullPointerException\n\tat org.apache.commons.cli.Util.stripLeadingHyphens(Util.java:39)\n\tat org.apache.commons.cli.CommandLine.resolveOption(CommandLine.java:166)\n\tat org.apache.commons.cli.CommandLine.hasOption(CommandLine.java:68)\n\nEither hasOption should reject the null argument, or the function should simply return false.  I think the latter makes more since, as this is how Java collections generally work.",
+  "url" : "https://issues.apache.org/jira/browse/CLI-133"
+}

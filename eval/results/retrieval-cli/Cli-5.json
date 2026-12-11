@@ -1,0 +1,35 @@
+{
+  "bugId" : "Cli-5",
+  "reportType" : "STACK_TRACE",
+  "modified" : [ "org.apache.commons.cli.Util" ],
+  "modes" : {
+    "HYBRID_GRAPH" : {
+      "rank" : 2,
+      "hit1" : false,
+      "hit3" : true,
+      "contextTokens" : 1743,
+      "topClasses" : [ "org.apache.commons.cli.CommandLine", "org.apache.commons.cli.Util", "org.apache.commons.cli.Options", "org.apache.commons.cli.Parser", "org.apache.commons.cli.Option" ]
+    },
+    "BM25_ONLY" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 1600,
+      "topClasses" : [ "org.apache.commons.cli.Util", "org.apache.commons.cli.CommandLine", "org.apache.commons.cli.MissingArgumentException", "org.apache.commons.cli.MissingOptionException", "org.apache.commons.cli.Options" ]
+    },
+    "EMBEDDING_ONLY" : {
+      "rank" : -1,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 2261,
+      "topClasses" : [ "org.apache.commons.cli.CommandLine", "org.apache.commons.cli.Options", "org.apache.commons.cli.Parser", "org.apache.commons.cli.Option", "org.apache.commons.cli.OptionValidator" ]
+    },
+    "EMBEDDING_TOP1_NEIGHBOURS" : {
+      "rank" : 2,
+      "hit1" : false,
+      "hit3" : true,
+      "contextTokens" : 1664,
+      "topClasses" : [ "org.apache.commons.cli.CommandLine", "org.apache.commons.cli.Util", "org.apache.commons.cli.Option" ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "bugId" : "Cli-7",
+  "reportType" : "NATURAL_LANGUAGE",
+  "modified" : [ "org.apache.commons.cli2.builder.PatternBuilder" ],
+  "modes" : {
+    "HYBRID_GRAPH" : {
+      "rank" : 31,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 2990,
+      "topClasses" : [ "org.apache.commons.cli2.option.SourceDestArgument", "org.apache.commons.cli2.validation.InvalidArgumentException", "org.apache.commons.cli2.option.ArgumentImpl", "org.apache.commons.cli2.validation.FileValidator", "org.apache.commons.cli2.validation.NumberValidator" ]
+    },
+    "BM25_ONLY" : {
+      "rank" : -1,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 1790,
+      "topClasses" : [ "org.apache.commons.cli2.option.SourceDestArgument", "org.apache.commons.cli2.validation.InvalidArgumentException", "org.apache.commons.cli2.validation.DateValidator", "org.apache.commons.cli2.OptionException", "org.apache.commons.cli2.validation.FileValidator" ]
+    },
+    "EMBEDDING_ONLY" : {
+      "rank" : -1,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 2508,
+      "topClasses" : [ "org.apache.commons.cli2.validation.InvalidArgumentException", "org.apache.commons.cli2.option.SourceDestArgument", "org.apache.commons.cli2.option.GroupImpl", "org.apache.commons.cli2.option.ArgumentImpl", "org.apache.commons.cli2.resource.ResourceHelper" ]
+    },
+    "EMBEDDING_TOP1_NEIGHBOURS" : {
+      "rank" : -1,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 2531,
+      "topClasses" : [ "org.apache.commons.cli2.validation.InvalidArgumentException", "org.apache.commons.cli2.validation.ClassValidator", "org.apache.commons.cli2.validation.NumberValidator", "org.apache.commons.cli2.validation.UrlValidator", "org.apache.commons.cli2.validation.FileValidator" ]
+    }
+  }
+}

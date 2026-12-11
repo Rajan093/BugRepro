@@ -1,0 +1,5 @@
+{
+  "title" : "CSVFormat.EXCEL should ignore empty header names",
+  "body" : "I have an Excel file with a first row with N column names\nIf there are additional columns that are not labeled, Excel exports empty columns. For example:\nA,B,C,,\na,b,c,d,e\n\nThis causes an IAE like:\n\n{noformat}\njava.lang.IllegalArgumentException: The header contains a duplicate name: \"\" in [A, B, C, , ]\n\tat org.apache.commons.csv.CSVParser.initializeHeader(CSVParser.java:368)\n\tat org.apache.commons.csv.CSVParser.<init>(CSVParser.java:248)\n\tat org.apache.commons.csv.CSVParser.parse(CSVParser.java:206)\n{noformat}\t\n\nIt seems like the simplest solution is to ignore empty column names, such that they cannot be addressable and not attempt to index them.",
+  "url" : "https://issues.apache.org/jira/browse/CSV-128"
+}

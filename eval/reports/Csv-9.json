@@ -1,0 +1,5 @@
+{
+  "title" : "CSVRecord.toMap() throws NPE on formats with no headers.",
+  "body" : "The method toMap() on CSVRecord throws a NullPointerExcpetion when called on records derived using a format with no headers.\n\nThe method documentation states a null map should be returned instead.\n",
+  "url" : "https://issues.apache.org/jira/browse/CSV-118"
+}

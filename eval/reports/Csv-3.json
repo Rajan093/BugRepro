@@ -1,0 +1,5 @@
+{
+  "title" : "Unescape handling needs rethinking",
+  "body" : "The current escape parsing converts <esc><char> to plain <char> if the <char> is not one of the special characters to be escaped.\n\nThis can affect unicode escapes if the <esc> character is backslash.\n\nOne way round this is to specifically check for <char> == 'u', but it seems wrong to only do this for 'u'.\n\nAnother solution would be to leave <esc><char> as is unless the <char> is one of the special characters.\n\nThere are several possible ways to treat unrecognised escapes:\n- treat it as if the escape char had not been present (current behaviour)\n- leave the escape char as is\n- throw an exception",
+  "url" : "https://issues.apache.org/jira/browse/CSV-58"
+}

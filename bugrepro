@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Runs a BugRepro CLI command inside the app container, e.g.:
+#   ./bugrepro run --repo examples/library-service --issue-file examples/library-service/issues/03-fine-crash-for-unreturned-loan.md
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p out eval
+exec docker compose run --rm -T app "$@"

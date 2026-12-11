@@ -1,0 +1,15 @@
+target/
+data/
+*.class
+.idea/
+.vscode/
+*.iml
+.DS_Store
+eval/work/
+out/
+eval/logs/
+.env
+
+# private planning notes
+idea.md
+docs/archive/

@@ -1,0 +1,35 @@
+{
+  "bugId" : "Csv-14",
+  "reportType" : "NAMES_CODE",
+  "modified" : [ "org.apache.commons.csv.CSVFormat" ],
+  "modes" : {
+    "HYBRID_GRAPH" : {
+      "rank" : 2,
+      "hit1" : false,
+      "hit3" : true,
+      "contextTokens" : 1566,
+      "topClasses" : [ "org.apache.commons.csv.CSVPrinter", "org.apache.commons.csv.CSVFormat", "org.apache.commons.csv.CSVRecord", "org.apache.commons.csv.CSVParser", "org.apache.commons.csv.Token" ]
+    },
+    "BM25_ONLY" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2790,
+      "topClasses" : [ "org.apache.commons.csv.CSVFormat", "org.apache.commons.csv.CSVRecord", "org.apache.commons.csv.CSVPrinter", "org.apache.commons.csv.CSVParser", "org.apache.commons.csv.ExtendedBufferedReader" ]
+    },
+    "EMBEDDING_ONLY" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2426,
+      "topClasses" : [ "org.apache.commons.csv.CSVFormat", "org.apache.commons.csv.CSVPrinter", "org.apache.commons.csv.CSVRecord", "org.apache.commons.csv.CSVParser" ]
+    },
+    "EMBEDDING_TOP1_NEIGHBOURS" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2107,
+      "topClasses" : [ "org.apache.commons.csv.CSVFormat" ]
+    }
+  }
+}

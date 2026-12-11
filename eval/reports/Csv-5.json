@@ -1,0 +1,5 @@
+{
+  "title" : "CSVFormat.format allways append null",
+  "body" : "When I now call\nCSVFormat.newFormat(';').withSkipHeaderRecord(true).withHeader(\"H1\",\"H2\").format(\"A\",\"B\")\nI get the output A;Bnull\n\nThe expected output would be \n\nA;B\n",
+  "url" : "https://issues.apache.org/jira/browse/CSV-106"
+}

@@ -1,0 +1,19 @@
+# Public demo overrides: hosted models only (no GPU on the server), keys stay in each visitor's browser,
+# and only allowlisted repos (plus the bundled examples) can be built.
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+services:
+  app:
+    # Public on port 80 (put Caddy/nginx in front for HTTPS). Safe without a login only because of demo mode:
+    # keys stay in visitors' browsers, only allowlisted repos build, and runs are queued one at a time.
+    ports: !override
+      - "80:8080"
+    environment:
+      BUGREPRO_DEMO: "true"
+      BUGREPRO_ALLOWED_REPOS: ${BUGREPRO_ALLOWED_REPOS:-https://github.com/jhy/jsoup}
+      BUGREPRO_RUN_MEMORY: ${BUGREPRO_RUN_MEMORY:-4g}
+    restart: unless-stopped
+
+  runner:
+    build:
+      args:
+        WITH_DEFECTS4J: "false"

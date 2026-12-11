@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build the sandbox image (without Defects4J, to keep CI fast)
+        run: docker build --build-arg WITH_DEFECTS4J=false -f docker/runner.Dockerfile -t bugrepro-runner:latest docker/
+
+      - name: Unit tests + end-to-end test (fake LLM, real sandbox)
+        env:
+          BUGREPRO_E2E: "true"
+          BUGREPRO_DATA: ${{ runner.temp }}/bugrepro-data
+        run: mvn -B test

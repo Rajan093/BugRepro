@@ -1,0 +1,35 @@
+{
+  "bugId" : "Cli-2",
+  "reportType" : "NAMES_CODE",
+  "modified" : [ "org.apache.commons.cli.PosixParser" ],
+  "modes" : {
+    "HYBRID_GRAPH" : {
+      "rank" : 2,
+      "hit1" : false,
+      "hit3" : true,
+      "contextTokens" : 2108,
+      "topClasses" : [ "org.apache.commons.cli.Parser", "org.apache.commons.cli.PosixParser", "org.apache.commons.cli.CommandLineParser", "org.apache.commons.cli.Option", "org.apache.commons.cli.CommandLine" ]
+    },
+    "BM25_ONLY" : {
+      "rank" : 4,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 1281,
+      "topClasses" : [ "org.apache.commons.cli.ParseException", "org.apache.commons.cli.MissingArgumentException", "org.apache.commons.cli.CommandLineParser", "org.apache.commons.cli.PosixParser", "org.apache.commons.cli.MissingOptionException" ]
+    },
+    "EMBEDDING_ONLY" : {
+      "rank" : 2,
+      "hit1" : false,
+      "hit3" : true,
+      "contextTokens" : 1868,
+      "topClasses" : [ "org.apache.commons.cli.Parser", "org.apache.commons.cli.PosixParser", "org.apache.commons.cli.CommandLineParser", "org.apache.commons.cli.ParseException", "org.apache.commons.cli.BasicParser" ]
+    },
+    "EMBEDDING_TOP1_NEIGHBOURS" : {
+      "rank" : -1,
+      "hit1" : false,
+      "hit3" : false,
+      "contextTokens" : 1860,
+      "topClasses" : [ "org.apache.commons.cli.Parser", "org.apache.commons.cli.CommandLineParser", "org.apache.commons.cli.Options", "org.apache.commons.cli.Option", "org.apache.commons.cli.CommandLine" ]
+    }
+  }
+}

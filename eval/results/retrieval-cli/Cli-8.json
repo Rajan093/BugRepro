@@ -1,0 +1,35 @@
+{
+  "bugId" : "Cli-8",
+  "reportType" : "NAMES_CODE",
+  "modified" : [ "org.apache.commons.cli.HelpFormatter" ],
+  "modes" : {
+    "HYBRID_GRAPH" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2688,
+      "topClasses" : [ "org.apache.commons.cli.HelpFormatter", "org.apache.commons.cli.Option", "org.apache.commons.cli.Options", "org.apache.commons.cli.OptionGroup", "org.apache.commons.cli.CommandLine" ]
+    },
+    "BM25_ONLY" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2819,
+      "topClasses" : [ "org.apache.commons.cli.HelpFormatter", "org.apache.commons.cli.OptionBuilder", "org.apache.commons.cli.OptionValidator", "org.apache.commons.cli.PatternOptionBuilder", "org.apache.commons.cli.Option" ]
+    },
+    "EMBEDDING_ONLY" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2819,
+      "topClasses" : [ "org.apache.commons.cli.HelpFormatter" ]
+    },
+    "EMBEDDING_TOP1_NEIGHBOURS" : {
+      "rank" : 1,
+      "hit1" : true,
+      "hit3" : true,
+      "contextTokens" : 2409,
+      "topClasses" : [ "org.apache.commons.cli.HelpFormatter" ]
+    }
+  }
+}

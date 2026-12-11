@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    image: bugrepro-app:latest
+    ports:
+      # This Mac only: there is no login, so the UI must not be reachable from other machines on the network.
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      BUGREPRO_LOCAL_LLM_URL: ${BUGREPRO_LOCAL_LLM_URL:-http://host.docker.internal:12434/engines/v1}
+      BUGREPRO_RUNNER_IMAGE: bugrepro-runner:latest
+      BUGREPRO_DEMO: ${BUGREPRO_DEMO:-false}
+      BUGREPRO_ALLOWED_REPOS: ${BUGREPRO_ALLOWED_REPOS:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - bugrepro-data:/data
+      - ./eval:/app/eval
+      - ./examples:/app/examples:ro
+      - ./out:/app/out
+
+  # Sandbox image: built here, started by the app (one container per run).
+  runner:
+    build:
+      context: docker
+      dockerfile: runner.Dockerfile
+    image: bugrepro-runner:latest
+    profiles: ["build-only"]
+
+volumes:
+  bugrepro-data:

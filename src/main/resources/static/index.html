@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BugRepro</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#reproduce"><span class="logo">◆</span> BugRepro</a>
+  <nav>
+    <a href="#reproduce" data-tab="reproduce">Reproduce</a>
+    <a href="#history" data-tab="history">History</a>
+    <a href="#results" data-tab="results">Results</a>
+    <a href="#settings" data-tab="settings">Settings</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Reproduce -->
+  <section id="tab-reproduce" class="tab">
+    <h1>Turn a bug report into a failing test</h1>
+    <p class="lead">Paste a public GitHub repo and issue. BugRepro builds the repo in a sandbox, finds the relevant code,
+      and keeps writing JUnit tests until one fails <em>because of the bug</em>.</p>
+    <form id="run-form" class="card">
+      <label>Repository
+        <input id="f-repo" placeholder="https://github.com/owner/repo" required>
+      </label>
+      <div class="hint">Or try the demo project:
+        <button type="button" class="link" data-demo="01-overdue-shows-books-not-late">natural-language report</button> ·
+        <button type="button" class="link" data-demo="02-reservation-not-notified">report naming code</button> ·
+        <button type="button" class="link" data-demo="03-fine-crash-for-unreturned-loan">stack trace</button>
+      </div>
+      <div class="issue-mode">
+        <label class="inline"><input type="radio" name="imode" value="url" checked> Issue URL(s)</label>
+        <label class="inline"><input type="radio" name="imode" value="text"> Paste issue text</label>
+      </div>
+      <label id="l-urls">Issue URL(s), one per line (each becomes its own run)
+        <textarea id="f-issues" rows="3" placeholder="https://github.com/owner/repo/issues/123"></textarea>
+      </label>
+      <label id="l-text" hidden>Issue text (first line is the title)
+        <textarea id="f-text" rows="8" placeholder="# Title&#10;What happened, what you expected, inputs, stack trace…"></textarea>
+      </label>
+      <div class="row">
+        <label class="grow">Model
+          <select id="f-model"><option value="">Loading models…</option></select>
+        </label>
+        <label>Mode
+          <select id="f-mode">
+            <option value="agent">Agent loop (retries with feedback)</option>
+            <option value="single">Single prompt (1 attempt)</option>
+          </select>
+        </label>
+        <label id="l-attempts">Max attempts
+          <input id="f-attempts" type="number" min="1" max="10" value="5" style="width:90px">
+        </label>
+      </div>
+      <label class="inline-check" id="paid-toggle" hidden><input type="checkbox" id="f-paid"> Show paid OpenRouter models</label>
+      <div id="remote-warning" class="warn" hidden>This model is hosted: code snippets from the repo are sent to its provider.</div>
+      <div class="actions">
+        <button type="submit" class="primary" id="submit-btn">Reproduce</button>
+        <span id="form-error" class="error"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Run detail -->
+  <section id="tab-run" class="tab" hidden>
+    <a href="#history" class="back">← History</a>
+    <div id="run-head"></div>
+    <div class="grid">
+      <div>
+        <h2>Progress</h2>
+        <ol id="run-steps" class="steps"></ol>
+        <h2>Attempts</h2>
+        <div id="run-attempts"></div>
+      </div>
+      <div>
+        <div id="run-result"></div>
+        <div id="run-details"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="tab-history" class="tab" hidden>
+    <div class="head-row"><h1>History</h1><button id="clear-history" type="button" hidden>Clear history</button></div>
+    <div class="card"><table id="history-table" class="table"></table></div>
+  </section>
+
+  <!-- Results -->
+  <section id="tab-results" class="tab" hidden>
+    <h1>Benchmark results</h1>
+    <p class="lead">Read-only. A bug counts as <b>reproduced</b> only if the test fails on the buggy version
+      <b>and passes on the fixed version</b>. Benchmarks are run from the CLI (<code>eval/run-benchmarks.sh</code>).</p>
+    <div id="results"></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-settings" class="tab" hidden>
+    <h1>Settings</h1>
+    <p class="lead" id="settings-note">Local models (Docker Model Runner) are always available. Add an API key to use hosted models;
+      their models then appear in the model list.</p>
+    <div id="providers" class="card"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

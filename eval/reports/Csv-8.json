@@ -1,0 +1,5 @@
+{
+  "title" : "CSVFormat constructor should reject a header array with duplicate entries",
+  "body" : "CSVFormat currently accepts whatever header String[] is provided.\nIt cannot be used if there are duplicate entries so these should be rejected.",
+  "url" : "https://issues.apache.org/jira/browse/CSV-114"
+}
