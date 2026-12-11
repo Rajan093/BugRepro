@@ -10,6 +10,10 @@ and keeps adjusting until the test fails **because of the bug**. It runs fully o
 
 > A verification layer for AI-generated fixes: a proven failing test is what makes any fix, human or AI, checkable.
 
+**Results:** with a large hosted model (Nemotron Ultra 550B, free on OpenRouter), BugRepro reproduced **9 of 12 real jsoup
+bugs fixed in 2025–2026**, and every one of its claims was confirmed against the real fix. A local 7B model on a laptop
+reproduces **twice as many bugs with the agent loop as with a single prompt**. [Details](#results)
+
 <!-- Demo GIF: record with Kap (paste URLs -> live attempts -> failing test) and save as docs/demo.gif -->
 
 ---
@@ -126,6 +130,23 @@ version**.
   a slightly different system prompt, so the model wrote different tests. The difference is all in jsoup: on 2571 the
   new test expected a wrong value, and on 2578 the model kept calling a method that doesn't exist. The stricter
   checks added since (below) rejected nothing in this run. With 38 bugs, a difference of 1–2 bugs is noise.
+
+### With a larger model (jsoup set, 12 bugs)
+
+| Model | Reproduced | Claims confirmed by the real fix | Attempts per success | Time per bug |
+|---|---|---|---|---|
+| Qwen2.5-Coder-7B, local (≤5 attempts) | 3 | 33% | 3.3 | 82 s |
+| **Nemotron 3 Ultra 550B**, OpenRouter free tier (≤3 attempts) | **9** | **100%** | 1.1 | 176 s |
+
+- Same pipeline, same retrieval and same checks; only the model changes, through Settings.
+- 8 of the 9 were reproduced on the first attempt. The 3 misses: two tests that never compiled (jsoup-2578, 2629)
+  and one that never triggered the bug (2397).
+- The larger model was capped at 3 attempts to stay inside the free tier's 50 requests per day.
+- This run also exposed a BugRepro bug. Nemotron is a reasoning model, and its thinking counts toward the reply-length
+  limit. At the old 1,500-token limit it sometimes returned no code at all. Hosted models now get 8,000 tokens; the
+  local model keeps 1,500.
+- Caveat: these bugs were fixed after the 7B model's training data, but possibly not after a 2026 model's, so the
+  large-model result may include some memorisation.
 
 ### Where it goes wrong
 

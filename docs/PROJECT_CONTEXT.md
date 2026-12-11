@@ -449,6 +449,18 @@ column; old rows are backfilled at startup.
   in this run (grep of the log). Attempt 1 runs at temperature 0, so any prompt change changes the tests;
   ±1–2 bugs is noise at n=38.
 
+### 12.2b Larger model (jsoup set only, 2026-12-11)
+`./bugrepro eval --set github --mode agent --model openrouter::nvidia/nemotron-3-ultra-550b-a55b:free --attempts 3`
+(free tier: 50 requests per day, so ≤3 attempts). **9/12 reproduced, in-loop precision 100%** (all 9 claims passed on the
+fixed version), 1.1 attempts per success, ~8.5k tokens and 176 s per bug. Reproduced: 2475, 2476, 2503, 2571, 2619,
+2627, 2628 (attempt 2), 2631, 2638. Missed: 2578 and 2629 COMPILE_ERROR, 2397 NOT_TRIGGERED.
+- Harness fix found by this run: reasoning tokens count against `max_tokens`. At 1500, jsoup-2629 got an empty reply 3
+  times (empty class → NO_TESTS). `AgentLoop.maxReplyTokens`: hosted 8000, local 1500 (local results unchanged).
+  Test: `ReplyTokensTest`.
+- First attempt crashed with exit 137: Docker (7.7 GB) ran out of memory when the bulwark stack (~2.4 GB) started
+  alongside the app, the CLI JVM and the 3 GB sandbox. Resumed with the web app stopped. Runs are resumable.
+- Caveat: the 2026 model may have seen these fixes (memorisation not ruled out).
+
 ### 12.3 Retrieval experiment (26 Defects4J bugs; "is the class the real fix changed in the top k?")
 | Retriever | Top 1 | Top 3 | Avg context tokens |
 |---|---|---|---|
@@ -655,6 +667,7 @@ Size: ~5,900 lines of Java (main), ~550 lines of tests, ~620 lines of UI.
 "BugRepro reads a bug report and produces a JUnit test that fails because of that bug, running a 7B model on a
 laptop. It builds a call graph of the repo with JavaParser, finds the suspect code with hybrid search plus a graph
 walk to a public entry point, and runs a generate-compile-run-check loop in an offline Docker sandbox. On 38 real
-bugs (Defects4J and post-training jsoup bugs) the loop reproduced 21% vs 11% for a single prompt, twice the
-single-prompt rate. I also measured its weak spot: half or more of its own 'reproduced' claims were
+bugs (Defects4J and post-training jsoup bugs) the loop reproduced twice as many bugs as a single prompt with a
+local 7B model, and with a large hosted model it reproduced 9 of 12 recent jsoup bugs, every claim confirmed by the
+real fix. I also measured its weak spot: half or more of its own 'reproduced' claims were
 wrong-expected-value tests, which the benchmark exposes by running every test against the fixed version."

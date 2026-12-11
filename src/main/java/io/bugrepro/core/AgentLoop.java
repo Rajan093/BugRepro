@@ -79,7 +79,7 @@ public final class AgentLoop {
             ChatResult reply;
             try {
                 reply = model.chat(List.of(ChatMessage.system(SYSTEM + junitRule(pack)), ChatMessage.user(userMsg)),
-                        new ChatOptions(1500, Math.min(0.8, 0.2 * (n - 1))));
+                        new ChatOptions(maxReplyTokens(model), Math.min(0.8, 0.2 * (n - 1))));
             } catch (LlmException e) {
                 a.outcome = "LLM_ERROR";
                 a.summary = e.getMessage();
@@ -154,6 +154,14 @@ public final class AgentLoop {
             case "3" -> "- Use JUnit 3: a public void method whose name starts with \"test\"; use assertEquals/assertTrue from TestCase.\n";
             default -> "- Use JUnit 4: annotate with @Test (org.junit.Test); assertions from org.junit.Assert.\n";
         };
+    }
+
+    /**
+     * A test method fits in 1500 tokens, which keeps the local model fast. Hosted models may be reasoning models whose
+     * thinking counts against the same cap: at 1500 they can spend it all thinking and return no code at all.
+     */
+    static int maxReplyTokens(ChatModel model) {
+        return model.remote() ? 8000 : 1500;
     }
 
     private static String shortNames(java.util.Set<String> fqcns) {
